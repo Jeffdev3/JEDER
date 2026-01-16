@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 kmu Mau Ga Jadi Pacar Aku? 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: url('https://i.pinimg.com/736x/cc/51/ad/cc51ad84702cb9460c4c7201838c6e78.jpg') center/cover no-repeat fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      color: #ff1493;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      background-color: rgba(255,255,255,0.7);
+      padding: 15px 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px pink;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .btn-container {
+      margin-top: 20px;
+      position: relative;
+      width: 100%;
+      height: 200px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.3rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      position: absolute;
+      transition: all 0.2s ease;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn {
+      background-color: #ff69b4;
+      color: white;
+      left: 35%;
+      top: 30%;
+    }
+
+    #noBtn {
+      background-color: #fff;
+      color: #ff1493;
+      left: 55%;
+      top: 30%;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      font-size: 4rem;
+      animation: beat 1s infinite;
+      color: red;
+      margin-top: 20px;
+      text-shadow: 0 0 5px pink;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+
+    .love {
+      position: absolute;
+      color: red;
+      font-size: 2rem;
+      animation: fly 2s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fly {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-150px); opacity: 0; }
+    }
+
+    .rayuan {
+      font-size: 1.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 15px;
+      border-radius: 15px;
+      margin-top: 20px;
+      color: #d63384;
+      box-shadow: 0 0 10px pink;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="mainText">💖 Kmu Mau Ga Jadi Pacar Aku? 💖</h1>
+  <div class="btn-container">
+    <button id="yesBtn">Mauuu 💖</button>
+    <button id="noBtn">Gamau 😝</button>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="heart">💘💘💘</div>
+    <h1>HEHEHE, Sekarang Kmu Pacar Aku YAAA, 💖</h1>
+    <div class="rayuan">I LOVE YOUU BABY 💖</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+    const container = document.querySelector(".btn-container");
+    const mainText = document.getElementById("mainText");
+
+    function moveButtonRandomly(button) {
+      const containerRect = container.getBoundingClientRect();
+      const maxX = containerRect.width - button.offsetWidth;
+      const maxY = containerRect.height - button.offsetHeight;
+      const newX = Math.random() * maxX;
+      const newY = Math.random() * maxY;
+      button.style.left = `${newX}px`;
+      button.style.top = `${newY}px`;
+    }
+
+    noBtn.addEventListener("mouseenter", () => {
+      moveButtonRandomly(noBtn);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.querySelector(".btn-container").classList.add("hidden");
+      result.classList.remove("hidden");
+      mainText.textContent = "Okeeii Baby 💖";
+    });
+
+    document.body.addEventListener('click', function(e) {
+      const love = document.createElement('div');
+      love.classList.add('love');
+      love.innerText = '💗';
+      love.style.left = `${e.clientX}px`;
+      love.style.top = `${e.clientY}px`;
+      document.body.appendChild(love);
+      setTimeout(() => love.remove(), 2000);
+    });
+  </script>
+
+</body>
+</html>
